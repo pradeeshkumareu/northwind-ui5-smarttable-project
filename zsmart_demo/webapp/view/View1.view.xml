@@ -1,0 +1,24 @@
+<mvc:View controllerName="zsmartdemo.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smarttable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    displayBlock="true">
+    <Page id="page" title="{i18n>title}">
+    <content>
+    <smartFilterBar:SmartFilterBar id="smartFilterBar" entitySet="Products">
+    <smartFilterBar:controlConfiguration>
+    <smartFilterBar:ControlConfiguration id="ProductID" label="Product ID" key="ProductID" visibleInAdvancedArea="true"/>
+     <smartFilterBar:ControlConfiguration id="ProductName" label="Product Name" key="ProductName" visibleInAdvancedArea="true"/>
+      <smartFilterBar:ControlConfiguration id="CategoryId" label="Category ID" key="CategoryID" visibleInAdvancedArea="true"/>
+    </smartFilterBar:controlConfiguration>
+    </smartFilterBar:SmartFilterBar>  
+    <smarttable:SmartTable id="smartTable" entitySet="Products" tableType="ResponsiveTable" useVariantManagement="true" useTablePersonalisation="true" enableExport="true" header="Products Data" showRowCount="true"
+     initiallyVisibleFields="ProductID,ProductName,CategoryID,QuantityPerUnit,UnitPrice,Discontinued"
+     enableAutoBinding="true" smartFilterId="smartFilterBar">
+   
+    </smarttable:SmartTable>  
+    </content>
+    </Page>
+</mvc:View>
